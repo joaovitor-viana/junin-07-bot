@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: junin-07
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PHONE_NUMBER # número do bot (só dígitos, ex.: 5548999999999)
+        sync: false
+      - key: OWNER_NUMBER # seu número pessoal, vira o dono do bot
+        sync: false
