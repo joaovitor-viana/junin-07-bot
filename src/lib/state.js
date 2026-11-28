@@ -32,8 +32,15 @@ export function group(gid) {
 }
 
 export const ownerNumber = () => G.ownerNumber || OWNER_NUMBER || "";
-export const isOwnerNum = (n) => {
-  n = String(n).split("@")[0].split(":")[0];
-  return !!n && (n === ownerNumber() || G.owners.includes(n));
+// Números do Brasil chegam com ou sem o 9 depois do DDD (5548999... ou 554899...).
+// Compara pela forma "sem o 9" para os dois formatos baterem.
+const brKey = (n) => {
+  n = String(n ?? "").split("@")[0].split(":")[0].replace(/\D/g, "");
+  return n.length === 13 && n.startsWith("55") && n[4] === "9" ? n.slice(0, 4) + n.slice(5) : n;
 };
-export const isVip = (n) => G.vip.includes(String(n).split("@")[0].split(":")[0]);
+const inList = (list, n) => list.some((x) => brKey(x) === n);
+export const isOwnerNum = (n) => {
+  n = brKey(n);
+  return !!n && (n === brKey(ownerNumber()) || inList(G.owners, n));
+};
+export const isVip = (n) => { n = brKey(n); return !!n && inList(G.vip, n); };
