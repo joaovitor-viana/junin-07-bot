@@ -1,7 +1,7 @@
 import path from "node:path";
 
 export const PREFIX = process.env.BOT_PREFIX || "/";
-export const BOT_NAME = process.env.BOT_NAME || "JUNIN-07👑";
+export const BOT_NAME = process.env.BOT_NAME || "5 real no Pix";
 export const BOT_EMOJI = "🤖";
 // Número do dono (só dígitos, com DDI). Opcional.
 export const OWNER_NUMBER = process.env.OWNER_NUMBER || "";

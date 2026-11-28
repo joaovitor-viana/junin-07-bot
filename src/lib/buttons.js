@@ -1,4 +1,4 @@
-// Mensagens com botões. Modos (G.buttonMode): native (padrão) | hl | legacy | off
+// Mensagens com botões. Modos (G.buttonMode): native | hl (padrão) | legacy | off
 // Se o modo escolhido falhar, quem chama usa o texto simples (retorno false).
 import { generateWAMessageFromContent, prepareWAMessageMedia, proto } from "../baileys.js";
 import { createLogger } from "../utils/logger.js";
@@ -8,7 +8,7 @@ import { G } from "./state.js";
 
 const log = createLogger("buttons");
 export const MODES = ["native", "hl", "legacy", "off"];
-export const getMode = () => (MODES.includes(G.buttonMode) ? G.buttonMode : "native");
+export const getMode = () => (MODES.includes(G.buttonMode) ? G.buttonMode : (process.env.BUTTON_MODE || "hl"));
 const cut = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
 
 // ---------- imagem de cabeçalho (logo gerada, em cache) ----------

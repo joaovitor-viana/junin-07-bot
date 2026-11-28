@@ -4,6 +4,7 @@
 // "/health" → "ok" (use no cron-job.org / UptimeRobot para o serviço não dormir)
 import http from "node:http";
 import { createLogger } from "../utils/logger.js";
+import { BOT_NAME } from "../config.js";
 
 const log = createLogger("health");
 const startedAt = Date.now();
@@ -30,11 +31,11 @@ function page() {
       : `<p>Aguardando código de pareamento…</p>`;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="15">
-<title>JUNIN-07 status</title>
+<title>${esc(BOT_NAME)} — status</title>
 <style>body{font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}
 .code{font-size:2.4rem;font-weight:700;letter-spacing:.25rem;background:#eef;padding:12px;border-radius:8px;text-align:center}
 small{color:#777}</style></head><body>
-<h1>JUNIN-07👑</h1>
+<h1>${esc(BOT_NAME)}</h1>
 <p>Estado: <b>${esc(botStatus.connection)}</b></p>
 ${code}
 <small>No ar há ${upTxt}. A página atualiza sozinha a cada 15 s.</small>
